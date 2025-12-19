@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>포카리스트</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f6f6f6;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    .add-btn {
+      width: 100%;
+      margin-top: 15px;
+      background: #222;
+      color: #fff;
+      padding: 12px;
+      font-size: 16px;
+    }
+    .delete-btn {
+      background: #ff5c5c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 포카리스트</h1>
+
+  <div id="list"></div>
+
+  <button class="add-btn" onclick="addCard()">➕ 포카 추가</button>
+
+  <script>
+    const list = document.getElementById("list");
+
+    function addCard() {
+      const name = prompt("포카 이름을 입력해줘");
+      if (!name) return;
+
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <span>${name}</span>
+        <button class="delete-btn" onclick="this.parentElement.remove()">삭제</button>
+      `;
+      list.appendChild(div);
+    }
+  </script>
+</body>
+</html>
